@@ -1,0 +1,17 @@
+# Inference-only dependencies for Hugging Face Spaces (CPU)
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.2.2+cpu
+torchvision==0.17.2+cpu
+transformers==4.40.2
+faiss-cpu==1.8.0
+opencv-python-headless==4.9.0.80
+librosa==0.10.2.post1
+openai-whisper>=20231117
+streamlit==1.50.0
+audio-recorder-streamlit==0.0.10
+scikit-learn==1.4.2
+pandas==2.2.2
+Pillow==10.3.0
+numpy==1.26.4
+soundfile==0.12.1
+accelerate==0.30.1

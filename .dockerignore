@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+.env
+.git/
+.gitattributes
+notebooks/
+reports/
+scripts/
+data/
+models/intent/checkpoints/
+*.md
+!README.md
+terminals/
+.cursor/
+agent-transcripts/
