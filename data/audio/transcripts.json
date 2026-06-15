@@ -1,0 +1,102 @@
+[
+  {
+    "file": "where_is_library.mp3",
+    "reference": "Where is the library?",
+    "location_id": "library_3rd"
+  },
+  {
+    "file": "student_lounge_3rd.mp3",
+    "reference": "Where is the student lounge on the third floor?",
+    "location_id": "lounge_3rd"
+  },
+  {
+    "file": "classroom_303.mp3",
+    "reference": "Where is Classroom 303?",
+    "location_id": "classroom_303"
+  },
+  {
+    "file": "library_sunday.mp3",
+    "reference": "Is the library open on Sundays?",
+    "location_id": "library_3rd"
+  },
+  {
+    "file": "cafeteria_sunday.mp3",
+    "reference": "Is the cafeteria open on Sundays?",
+    "location_id": "lounge_3rd"
+  },
+  {
+    "file": "quiet_study.mp3",
+    "reference": "Find a quiet study area near the cafeteria.",
+    "location_id": "library_3rd"
+  },
+  {
+    "file": "auditorium_events.mp3",
+    "reference": "Show me events at the auditorium today.",
+    "location_id": "auditorium_4th"
+  },
+  {
+    "file": "directions_303.mp3",
+    "reference": "How do I get to Classroom 303?",
+    "location_id": "classroom_303"
+  },
+  {
+    "file": "student_services.mp3",
+    "reference": "Where is Student Services?",
+    "location_id": "student_services_3rd"
+  },
+  {
+    "file": "prayer_room.mp3",
+    "reference": "Where is the prayer room?",
+    "location_id": "prayer_room_3rd"
+  },
+  {
+    "file": "reception.mp3",
+    "reference": "Where is reception?",
+    "location_id": "reception_ground"
+  },
+  {
+    "file": "photo_studio.mp3",
+    "reference": "Where is the photo and video studio?",
+    "location_id": "photo_studio_4th"
+  },
+  {
+    "file": "first_aid.mp3",
+    "reference": "Where is first aid?",
+    "location_id": "first_aid_3rd"
+  },
+  {
+    "file": "history_wall.mp3",
+    "reference": "Tell me about the history wall.",
+    "location_id": "history_wall_4th"
+  },
+  {
+    "file": "dome_conference.mp3",
+    "reference": "Where is the dome conference room?",
+    "location_id": "dome_conference"
+  },
+  {
+    "file": "classroom_410_events.mp3",
+    "reference": "What events are in Classroom 410?",
+    "location_id": "classroom_410"
+  },
+  {
+    "file": "program_advisory.mp3",
+    "reference": "Where is programme advisory?",
+    "location_id": "program_advisory_ground"
+  },
+  {
+    "file": "exams_office.mp3",
+    "reference": "Where is the exams office?",
+    "location_id": "exams_4th"
+  },
+  {
+    "file": "lounge_2nd.mp3",
+    "reference": "Where is the lounge on the second floor?",
+    "location_id": "lounge_2nd"
+  },
+  {
+    "file": "auditorium_directions.mp3",
+    "reference": "How do I get to the auditorium?",
+    "location_id": "auditorium_4th"
+  }
+]

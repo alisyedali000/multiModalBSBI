@@ -1,92 +1,82 @@
----
-title: BSBI Campus Assistant
-emoji: 🏫
-colorFrom: red
-colorTo: gray
-sdk: docker
-app_port: 8501
-pinned: false
-license: mit
-suggested_hardware: cpu-upgrade
----
+# BSBI CampusBot
 
-# BSBI Campus Assistant — Multi-Modal Chatbot
+BSBI CampusBot is a small multimodal campus assistant. It can use a campus image, a spoken question, or a typed question to identify a location and return useful information from a structured campus knowledge base.
 
-Smart campus tour and information assistant for BSBI, processing **image**, **voice**, and **text** inputs with CLIP+FAISS vision retrieval, Whisper ASR, and DistilBERT intent classification.
+The project uses CLIP with FAISS for image retrieval, Whisper for speech transcription, DistilBERT for intent classification, and a lightweight fusion MLP for combined image and text queries. The final answers are built from `knowledge_base/campus_kb.json`.
 
-## Deploy on Hugging Face Spaces
+## Repository Contents
 
-See **[DEPLOY_HF.md](DEPLOY_HF.md)** for step-by-step instructions.
+- `app.py` - Streamlit user interface.
+- `src/` - application code for vision, speech, NLP, fusion, retrieval, and response formatting.
+- `scripts/` - data exploration, index building, training, and evaluation scripts.
+- `data/images/BSBI Dataset/` - campus image dataset used by the vision pipeline.
+- `data/corpus/` - intent training and validation data.
+- `data/audio/` - sample audio queries and transcripts for speech testing.
+- `knowledge_base/campus_kb.json` - campus location records used for factual responses.
+- `reports/figures/` - generated figures used to explain the system and results.
 
-Quick summary:
+Trained models and FAISS indices are not committed. They are generated locally by the setup commands below.
 
-1. Create a new **Docker** Space on [huggingface.co/new-space](https://huggingface.co/new-space)
-2. Push this repo with **Git LFS** (required for `model.safetensors`, ~255 MB)
-3. Wait for the Docker build (~10–20 min)
-4. Open `https://huggingface.co/spaces/YOUR_USERNAME/YOUR_SPACE`
+## Setup
 
-Use **CPU upgrade** hardware for better performance on the free tier.
-
-## Quick Start
-
-### 1. Install dependencies
+Python 3.10 is recommended.
 
 ```bash
 python -m venv .venv
-source .venv/bin/activate   # Windows: .venv\Scripts\activate
+source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-### 2. Build models and indices
+On Windows, activate the environment with:
 
 ```bash
+.venv\Scripts\activate
+```
+
+## Build The Project Artifacts
+
+Run these commands from the repository root:
+
+```bash
+python scripts/build_intent_corpus.py
 python scripts/02_build_faiss_index.py
 python scripts/03_generate_voice_data.py
 python scripts/04_train_intent_model.py
 python scripts/05_train_fusion_mlp.py
+```
+
+This creates the local `models/` and `indices/` directories needed by the app.
+
+## Evaluate
+
+```bash
 python scripts/06_evaluate_all.py
 python scripts/01_explore_data.py
 ```
 
-### 3. Run the app
+The evaluation script reports CLIP retrieval accuracy, DistilBERT intent metrics, Whisper WER, and Fusion MLP results.
+
+## Run The App
 
 ```bash
 streamlit run app.py
 ```
 
-Open http://localhost:8501
+Then open:
 
-## Docker (local or Hugging Face)
+```text
+http://localhost:8501
+```
+
+## Docker
+
+The Dockerfile expects `models/` and `indices/` to exist first, so run the training/index-building commands before building the image.
 
 ```bash
 docker build -t bsbi-campusbot .
 docker run -p 8501:8501 bsbi-campusbot
 ```
 
-> **Note:** `indices/` and `models/` must exist before building. The image uses `requirements-space.txt` (CPU-only PyTorch) and pre-downloads CLIP + Whisper at build time.
+## Notes
 
-### Optional: Ngrok live demo
-
-```bash
-ngrok http 8501
-```
-
-## Project Structure
-
-- `app.py` — Streamlit chat UI
-- `knowledge_base/campus_kb.json` — 24 campus locations
-- `data/images/BSBI_Dataset/` — Symlink to campus photos
-- `src/` — Vision, speech, NLP, fusion, and response modules
-- `scripts/` — Data exploration, training, and evaluation
-
-## Test Scenarios
-
-1. Upload a Library photo (image only) → location identification
-2. Voice: "Where is the student lounge on the 3rd floor?"
-3. Text: "Is the cafeteria open on Sundays?"
-4. Image + text: "What events are here?"
-5. Multi-turn: "Where is the library?" → "What are the opening hours?"
-
-## Privacy
-
-All processing runs locally. No voice or image data is stored or sent to external services.
+The app processes uploaded images and audio for inference. It does not need API keys for the default local setup.

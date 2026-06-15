@@ -2,12 +2,26 @@
 __pycache__/
 *.pyc
 .DS_Store
-models/intent/checkpoints/
-*.pt
-!models/fusion/fusion_mlp.pt
 .env
 .streamlit/secrets.toml
 .cache/
-reports/
-data/
+
+# Trained/generated artifacts are rebuilt locally.
+models/
+indices/
+*.pt
+*.safetensors
+*.bin
+
+# Keep the source dataset, corpus, and audio in data/.
+# Written reports are excluded; generated figures are kept for reference.
+reports/*
+!reports/
+!reports/figures/
+!reports/figures/**
+
 notebooks/
+
+# Ignore markdown documents except the project README.
+*.md
+!README.md

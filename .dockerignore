@@ -7,9 +7,8 @@ __pycache__/
 .gitattributes
 notebooks/
 reports/
-scripts/
-data/
 models/intent/checkpoints/
+.cache/
 *.md
 !README.md
 terminals/
